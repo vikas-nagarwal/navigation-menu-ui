@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive CSS Navbar</title>
+    <link rel="stylesheet" href="styles.css" />
+
+    <style>
+      /* Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      /* Header */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        background-color: #333;
+        color: #fff;
+        position: relative;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+
+      /* Nav links */
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 20px;
+      }
+
+      .nav-links li a {
+        text-decoration: none;
+        color: #fff;
+        font-size: 1.2rem;
+      }
+
+      .nav-links li a:hover {
+        color: #ff4d4d;
+      }
+
+      /* Hamburger - hidden on desktop */
+      .hamburger {
+        /* display: none; */
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .hamburger span {
+        width: 25px;
+        height: 3px;
+        background: #fff;
+        transition: 0.3s;
+      }
+
+      /* Hide checkbox */
+      #menu-toggle {
+        display: none;
+      }
+
+      /* Mobile styles */
+      @media (max-width: 992px) {
+        .nav-links {
+          position: absolute;
+          top: 60px;
+          right: 0;
+          background-color: #333;
+          flex-direction: column;
+          width: 100%;
+          display: none; /* Hidden initially */
+          text-align: center;
+        }
+
+        /* Show nav-links when checkbox checked */
+        #menu-toggle:checked ~ nav .nav-links {
+          display: flex;
+        }
+
+        .hamburger {
+          display: flex; /* show hamburger */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">MyWebsite</div>
+
+      <!-- Hidden checkbox for CSS toggle -->
+      <input type="checkbox" id="menu-toggle" />
+      <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </label>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+  </body>
+</html>
